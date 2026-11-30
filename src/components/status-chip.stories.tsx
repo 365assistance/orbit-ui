@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'One canonical status pill (outline + coloured dot) for every status across the admin. Client-config / go-live variants (ready, live, in-progress, not-started, opted-in, opted-out) added 2026-10-07 so the clients table, config rail and readiness checklist all use the same component.',
+          'One canonical status label (coloured dot + text, borderless) for every status across the admin. Borderless since 2026-11-30 (Sofia): the dot carries the state, no outline pill. Client-config / go-live variants (ready, live, in-progress, not-started, opted-in, opted-out) plus account lifecycle (active, pending, inactive) all use the same component.',
       },
     },
   },
@@ -44,6 +44,17 @@ export const GenericLifecycle: Story = {
       <StatusChip variant="scheduled" />
       <StatusChip variant="draft" />
       <StatusChip variant="failed" />
+    </Row>
+  ),
+}
+
+export const AccountLifecycle: Story = {
+  name: 'Account lifecycle',
+  render: () => (
+    <Row>
+      <StatusChip variant="active" />
+      <StatusChip variant="pending" />
+      <StatusChip variant="inactive" />
     </Row>
   ),
 }

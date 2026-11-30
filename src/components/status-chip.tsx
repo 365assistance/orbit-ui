@@ -3,11 +3,12 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 
 /**
- * StatusChip — an outline pill with a coloured status dot.
+ * StatusChip — a borderless status label with a coloured status dot.
  *
- * The one scannable state affordance from the vibe direction: a neutral outline
- * pill, a small solid dot in the state colour, then the label. Pill radius is
- * intentional here (reserved for chips, not buttons).
+ * The one scannable state affordance from the vibe direction: a small solid dot
+ * in the state colour, then the label. No border/pill chrome — the dot + label
+ * carry the state (Sofia 2026-11-30). Kept as a single component so every status
+ * across the admin reads the same.
  *
  * Two families of variant live here so every status across the admin uses ONE
  * component (no bespoke inline dot+pill markup):
@@ -87,11 +88,10 @@ function StatusChip({
       data-slot="status-chip"
       data-variant={variant}
       className={cn(
-        "inline-flex w-fit items-center gap-[7px] whitespace-nowrap rounded-[var(--radius-pill,9999px)] border px-3 py-[5px] text-xs font-semibold",
+        "inline-flex w-fit items-center gap-[7px] whitespace-nowrap text-xs font-semibold",
         className
       )}
       style={{
-        borderColor: "var(--card-line, var(--border, #e5e7eb))",
         color: "var(--ink-primary, #1b1733)",
         fontFamily: "var(--font-sans)",
         ...style,

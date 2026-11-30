@@ -13298,8 +13298,7 @@ const DEFAULT_LABEL = {
     inactive: "Inactive",
 };
 function StatusChip({ variant, children, className, style, ...props }) {
-    return (jsxs("span", { "data-slot": "status-chip", "data-variant": variant, className: cn("inline-flex w-fit items-center gap-[7px] whitespace-nowrap rounded-[var(--radius-pill,9999px)] border px-3 py-[5px] text-xs font-semibold", className), style: {
-            borderColor: "var(--card-line, var(--border, #e5e7eb))",
+    return (jsxs("span", { "data-slot": "status-chip", "data-variant": variant, className: cn("inline-flex w-fit items-center gap-[7px] whitespace-nowrap text-xs font-semibold", className), style: {
             color: "var(--ink-primary, #1b1733)",
             fontFamily: "var(--font-sans)",
             ...style,
@@ -13919,7 +13918,7 @@ function AppShell({ sidebar, topBar, children, className }) {
 }
 
 function PageContainer({ width = "full", className, children, ...props }) {
-    return (jsx("div", { "data-slot": "page-container", className: cn("w-full", className), style: { fontFamily: "var(--font-sans)" }, ...props, children: jsx("div", { className: cn("p-8", width === "contained" && "mx-auto max-w-5xl"), children: children }) }));
+    return (jsx("div", { "data-slot": "page-container", className: cn("w-full", className), style: { fontFamily: "var(--font-sans)" }, ...props, children: jsx("div", { className: cn("p-8", width === "contained" && "mx-auto max-w-6xl"), children: children }) }));
 }
 function PageHeader({ title, subtitle, actions, className }) {
     return (jsxs("div", { "data-slot": "page-header", className: cn("mb-8 flex items-start justify-between gap-4", className), children: [jsxs("div", { className: "min-w-0", children: [title != null && title !== "" && (jsx("h1", { className: "text-[28px] font-bold leading-tight tracking-tight", style: { color: "var(--orbit-text, var(--ink-primary, #242d38))" }, children: title })), subtitle && (jsx("p", { className: "mt-1 max-w-2xl text-sm leading-relaxed", style: { color: "var(--orbit-text-muted, var(--ink-muted, #707885))" }, children: subtitle }))] }), actions && jsx("div", { className: "flex shrink-0 items-center gap-2", children: actions })] }));

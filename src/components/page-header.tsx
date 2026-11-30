@@ -12,7 +12,11 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 
 export interface PageContainerProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** "contained" centres the content at a reading width (forms/settings). */
+  /**
+   * "contained" centres the content at a reading width (forms/settings).
+   * Widened from max-w-5xl to max-w-6xl (Sofia 2026-11-30: a bit more room when
+   * the side nav is collapsed, without going full-bleed).
+   */
   width?: "full" | "contained"
 }
 
@@ -29,7 +33,7 @@ export function PageContainer({
       style={{ fontFamily: "var(--font-sans)" }}
       {...props}
     >
-      <div className={cn("p-8", width === "contained" && "mx-auto max-w-5xl")}>
+      <div className={cn("p-8", width === "contained" && "mx-auto max-w-6xl")}>
         {children}
       </div>
     </div>
