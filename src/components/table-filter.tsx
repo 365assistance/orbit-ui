@@ -102,7 +102,10 @@ export function TableFilter({
           data-slot="table-filter-trigger"
           aria-label={label}
           className={cn(
-            "inline-flex h-8 items-center gap-2 rounded-lg border px-3 text-sm font-medium",
+            // h-10 (40px) to match the canonical SearchInput height, so the
+            // Filters button and a search field line up in the same band
+            // (Sofia 2026-11-30).
+            "inline-flex h-10 items-center gap-2 rounded-lg border px-3 text-sm font-medium",
             "border-[var(--border-default,var(--border))] bg-[var(--card)]",
             "text-[var(--ink-primary,var(--foreground))]",
             "hover:bg-[var(--surface-alt,var(--muted))]",
