@@ -48,3 +48,26 @@ export const Disabled: Story = {
     </div>
   ),
 }
+
+/**
+ * Active vs disabled contract. An active (editable) textarea always has a solid
+ * WHITE fill (`bg-card`) so it never reads as disabled; a disabled textarea
+ * keeps a muted grey fill so locked fields stay visibly locked. Shown here on a
+ * tinted/muted panel (the inline-edit form case) to prove the white fill holds
+ * against a grey surface.
+ */
+export const ActiveVsDisabled: Story = {
+  render: () => (
+    <div
+      style={{ width: 420, display: 'grid', gap: 16, padding: 16, borderRadius: 12 }}
+      className="bg-muted/30 border border-border"
+    >
+      <FormField label="Active (editable)" htmlFor="ta-active" hint="White fill = you can type here.">
+        <Textarea id="ta-active" rows={3} defaultValue="Work cases end to end." />
+      </FormField>
+      <FormField label="Disabled (locked)" htmlFor="ta-disabled" hint="Grey fill = locked on purpose.">
+        <Textarea id="ta-disabled" rows={3} disabled defaultValue="Locked identity field." />
+      </FormField>
+    </div>
+  ),
+}
