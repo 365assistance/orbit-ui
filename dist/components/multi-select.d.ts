@@ -14,7 +14,9 @@ export interface MultiSelectProps {
     /** Placeholder for the inline search input. Defaults to "Search…". */
     searchPlaceholder?: string;
     disabled?: boolean;
+    /** Show a "N selected" count badge inside the trigger (left of the chevron). Hidden at 0. */
+    showCount?: boolean;
     "aria-label"?: string;
     className?: string;
 }
-export declare function MultiSelect({ value, options, onChange, placeholder, searchPlaceholder, disabled, className, ...rest }: MultiSelectProps): React.JSX.Element;
+export declare function MultiSelect({ value, options, onChange, placeholder, searchPlaceholder, disabled, showCount, className, ...rest }: MultiSelectProps): React.JSX.Element;

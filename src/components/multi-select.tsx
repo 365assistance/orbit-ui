@@ -29,6 +29,8 @@ export interface MultiSelectProps {
   /** Placeholder for the inline search input. Defaults to "Search…". */
   searchPlaceholder?: string
   disabled?: boolean
+  /** Show a "N selected" count badge inside the trigger (left of the chevron). Hidden at 0. */
+  showCount?: boolean
   "aria-label"?: string
   className?: string
 }
@@ -40,6 +42,7 @@ export function MultiSelect({
   placeholder = "Select…",
   searchPlaceholder = "Search…",
   disabled = false,
+  showCount = false,
   className,
   ...rest
 }: MultiSelectProps) {
@@ -189,7 +192,12 @@ export function MultiSelect({
           placeholder={selectedOptions.length === 0 ? placeholder : searchPlaceholder}
           className="min-w-[80px] flex-1 border-0 bg-transparent p-0.5 text-sm outline-none placeholder:text-muted-foreground"
         />
-        <ChevronDown className={cn("size-4 shrink-0 text-muted-foreground transition-transform", open && "rotate-180")} aria-hidden />
+        {showCount && value.length > 0 && (
+          <span className="ml-auto shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
+            {value.length} selected
+          </span>
+        )}
+        <ChevronDown className={cn("size-4 shrink-0 text-muted-foreground transition-transform", showCount && value.length > 0 && "ml-1.5", open && "rotate-180")} aria-hidden />
       </div>
 
       {open && rect != null && createPortal(

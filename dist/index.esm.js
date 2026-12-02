@@ -13430,7 +13430,7 @@ function PortalSelect({ value, options, onChange, minWidth = 200, disabled = fal
                         }) })] }), document.body)] }));
 }
 
-function MultiSelect({ value, options, onChange, placeholder = "Select…", searchPlaceholder = "Search…", disabled = false, className, ...rest }) {
+function MultiSelect({ value, options, onChange, placeholder = "Select…", searchPlaceholder = "Search…", disabled = false, showCount = false, className, ...rest }) {
     const [open, setOpen] = React.useState(false);
     const [query, setQuery] = React.useState("");
     const fieldRef = React.useRef(null);
@@ -13536,7 +13536,7 @@ function MultiSelect({ value, options, onChange, placeholder = "Select…", sear
                             if (e.key === "Backspace" && query === "" && value.length > 0) {
                                 remove(value[value.length - 1]);
                             }
-                        }, placeholder: selectedOptions.length === 0 ? placeholder : searchPlaceholder, className: "min-w-[80px] flex-1 border-0 bg-transparent p-0.5 text-sm outline-none placeholder:text-muted-foreground" }), jsx(ChevronDown, { className: cn("size-4 shrink-0 text-muted-foreground transition-transform", open && "rotate-180"), "aria-hidden": true })] }), open && rect != null && createPortal(jsx("div", { ref: menuRef, role: "listbox", style: {
+                        }, placeholder: selectedOptions.length === 0 ? placeholder : searchPlaceholder, className: "min-w-[80px] flex-1 border-0 bg-transparent p-0.5 text-sm outline-none placeholder:text-muted-foreground" }), showCount && value.length > 0 && (jsxs("span", { className: "ml-auto shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary", children: [value.length, " selected"] })), jsx(ChevronDown, { className: cn("size-4 shrink-0 text-muted-foreground transition-transform", showCount && value.length > 0 && "ml-1.5", open && "rotate-180"), "aria-hidden": true })] }), open && rect != null && createPortal(jsx("div", { ref: menuRef, role: "listbox", style: {
                     position: "fixed",
                     left: rect.left,
                     top: rect.top,

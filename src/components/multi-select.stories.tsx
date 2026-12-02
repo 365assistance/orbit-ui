@@ -38,6 +38,25 @@ export const Default: Story = {
   },
 }
 
+export const WithCount: Story = {
+  render: () => {
+    const [value, setValue] = React.useState<string[]>(['365', 'orbit', 'reach'])
+    return (
+      <div style={{ width: 380 }}>
+        <MultiSelect
+          value={value}
+          onChange={setValue}
+          options={tenants}
+          showCount
+          placeholder="Add tenants"
+          searchPlaceholder="Search tenants…"
+          aria-label="Tenant access"
+        />
+      </div>
+    )
+  },
+}
+
 export const Empty: Story = {
   render: () => {
     const [value, setValue] = React.useState<string[]>([])
