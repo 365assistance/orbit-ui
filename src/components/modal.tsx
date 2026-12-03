@@ -106,7 +106,10 @@ export function Modal({
         // span edge-to-edge; otherwise keep Dialog's default p-6 via the header/
         // body/footer paddings below.
         className={cn(
-          "gap-0 p-0 overflow-hidden",
+          // Cap height to the viewport and lay out as a flex column so a tall
+          // form scrolls INSIDE the body while the header + footer stay pinned
+          // (prevents the modal overflowing off-screen / the footer clipping).
+          "flex max-h-[90dvh] flex-col gap-0 p-0 overflow-hidden",
           sizeMaxWidth[size],
           className
         )}
@@ -134,7 +137,7 @@ export function Modal({
       >
         <DialogHeader
           className={cn(
-            "px-6 pt-6",
+            "shrink-0 px-6 pt-6",
             headerDivider ? "pb-4 border-b" : "pb-2"
           )}
           style={
@@ -147,12 +150,12 @@ export function Modal({
           {description && <DialogDescription>{description}</DialogDescription>}
         </DialogHeader>
 
-        <div className="px-6 py-4 overflow-y-auto">{children}</div>
+        <div className="min-h-0 flex-1 overflow-y-auto px-6 py-4">{children}</div>
 
         {footer && (
           <DialogFooter
             className={cn(
-              "px-6 py-4",
+              "shrink-0 px-6 py-4",
               greyFooter && "border-t"
             )}
             style={

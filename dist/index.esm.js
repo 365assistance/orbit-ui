@@ -12820,7 +12820,11 @@ function Modal({ open, onOpenChange, title, description, size = "md", dismissibl
             // Flush padding when we are drawing header/footer bars, so the bars can
             // span edge-to-edge; otherwise keep Dialog's default p-6 via the header/
             // body/footer paddings below.
-            className: cn("gap-0 p-0 overflow-hidden", sizeMaxWidth[size], className), onEscapeKeyDown: (e) => {
+            className: cn(
+            // Cap height to the viewport and lay out as a flex column so a tall
+            // form scrolls INSIDE the body while the header + footer stay pinned
+            // (prevents the modal overflowing off-screen / the footer clipping).
+            "flex max-h-[90dvh] flex-col gap-0 p-0 overflow-hidden", sizeMaxWidth[size], className), onEscapeKeyDown: (e) => {
                 if (!dismissible)
                     e.preventDefault();
             }, onInteractOutside: (e) => {
@@ -12836,9 +12840,9 @@ function Modal({ open, onOpenChange, title, description, size = "md", dismissibl
                 if (target?.closest('[role="listbox"],[data-slot="row-actions-content"],[data-radix-popper-content-wrapper],[role="menu"],[role="tooltip"]')) {
                     e.preventDefault();
                 }
-            }, children: [jsxs(DialogHeader, { className: cn("px-6 pt-6", headerDivider ? "pb-4 border-b" : "pb-2"), style: headerDivider
+            }, children: [jsxs(DialogHeader, { className: cn("shrink-0 px-6 pt-6", headerDivider ? "pb-4 border-b" : "pb-2"), style: headerDivider
                         ? { borderColor: "var(--border-default)" }
-                        : undefined, children: [jsx(DialogTitle, { className: "font-bold", children: title }), description && jsx(DialogDescription, { children: description })] }), jsx("div", { className: "px-6 py-4 overflow-y-auto", children: children }), footer && (jsx(DialogFooter, { className: cn("px-6 py-4", greyFooter && "border-t"), style: greyFooter
+                        : undefined, children: [jsx(DialogTitle, { className: "font-bold", children: title }), description && jsx(DialogDescription, { children: description })] }), jsx("div", { className: "min-h-0 flex-1 overflow-y-auto px-6 py-4", children: children }), footer && (jsx(DialogFooter, { className: cn("shrink-0 px-6 py-4", greyFooter && "border-t"), style: greyFooter
                         ? {
                             background: "var(--surface-alt, var(--muted))",
                             borderColor: "var(--border-default)",
