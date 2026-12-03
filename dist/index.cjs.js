@@ -13275,6 +13275,10 @@ function RowActions({ label, items, className }) {
                     }) }) })] }));
 }
 
+function ReadOnlyTag({ label = "Read-only", className }) {
+    return (jsxRuntime.jsxs("span", { "data-slot": "read-only-tag", className: cn("inline-flex items-center gap-1 text-xs text-muted-foreground", className), children: [jsxRuntime.jsx(Lock, { className: "size-3 shrink-0", "aria-hidden": true }), label] }));
+}
+
 /**
  * HeroStatCard + StatCard — the two stat surfaces from the vibe direction.
  *
@@ -14256,6 +14260,7 @@ exports.PageHeader = PageHeader;
 exports.Pagination = Pagination;
 exports.Pill = Pill;
 exports.PortalSelect = PortalSelect;
+exports.ReadOnlyTag = ReadOnlyTag;
 exports.RowActions = RowActions;
 exports.RowAvatar = RowAvatar;
 exports.RowItem = RowItem;
