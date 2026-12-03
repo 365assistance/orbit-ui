@@ -17,6 +17,11 @@ export interface CollapsibleSectionProps {
     defaultOpen?: boolean;
     children: React.ReactNode;
     className?: string;
+    /** Optional tooltip text surfaced by the info (i) icon next to the title. */
+    info?: string;
+    /** Show the info (i) icon next to the title. Default true — these sections
+     *  always carry the info affordance (Sofia 2026-12-03). */
+    showInfo?: boolean;
 }
-declare function CollapsibleSection({ title, defaultOpen, children, className, }: CollapsibleSectionProps): React.JSX.Element;
+declare function CollapsibleSection({ title, defaultOpen, children, className, info, showInfo, }: CollapsibleSectionProps): React.JSX.Element;
 export { Accordion, AccordionItem, AccordionTrigger, AccordionContent, CollapsibleSection, };

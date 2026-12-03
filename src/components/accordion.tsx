@@ -15,7 +15,7 @@
 
 import * as React from "react"
 import { Accordion as AccordionPrimitive } from "radix-ui"
-import { ChevronDown } from "lucide-react"
+import { ChevronDown, Info } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
@@ -98,6 +98,11 @@ export interface CollapsibleSectionProps {
   defaultOpen?: boolean
   children: React.ReactNode
   className?: string
+  /** Optional tooltip text surfaced by the info (i) icon next to the title. */
+  info?: string
+  /** Show the info (i) icon next to the title. Default true — these sections
+   *  always carry the info affordance (Sofia 2026-12-03). */
+  showInfo?: boolean
 }
 
 function CollapsibleSection({
@@ -105,6 +110,8 @@ function CollapsibleSection({
   defaultOpen = false,
   children,
   className,
+  info,
+  showInfo = true,
 }: CollapsibleSectionProps) {
   return (
     <AccordionPrimitive.Root
@@ -127,7 +134,17 @@ function CollapsibleSection({
               "data-[state=open]:border-b data-[state=open]:border-border rounded-lg data-[state=open]:rounded-b-none"
             )}
           >
-            {title}
+            <span className="flex min-w-0 items-center gap-1.5">
+              {title}
+              {showInfo && (
+                <Info
+                  className="size-3.5 shrink-0 text-muted-foreground"
+                  aria-label={info || undefined}
+                >
+                  {info ? <title>{info}</title> : null}
+                </Info>
+              )}
+            </span>
             <ChevronDown
               className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-data-[state=open]:rotate-180"
               aria-hidden
