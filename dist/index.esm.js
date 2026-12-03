@@ -12882,10 +12882,12 @@ function DrawerOverlay({ className, ...props }) {
         className: cn("fixed inset-0 z-50 data-open:animate-in data-closed:animate-out data-open:fade-in-0 data-closed:fade-out-0", className), style: { background: "rgba(15,23,42,0.68)" }, ...props }));
 }
 function DrawerContent({ className, children, showClose = true, width = "min(480px, 100%)", onInteractOutside, ...props }) {
-    return (jsxs(DialogPortal, { "data-slot": "drawer-portal", children: [jsx(DrawerOverlay, {}), jsxs(DialogContent$1, { "data-slot": "drawer-content", className: cn("fixed top-0 right-0 z-50 flex h-full flex-col gap-0 overflow-y-auto border-l p-7 duration-200 data-open:animate-in data-closed:animate-out data-open:slide-in-from-right data-closed:slide-out-to-right", className), style: {
+    return (jsxs(DialogPortal, { "data-slot": "drawer-portal", children: [jsx(DrawerOverlay, {}), jsxs(DialogContent$1, { "data-slot": "drawer-content", className: cn(
+                // No left border on the panel — the elevation/shadow already lifts it
+                // off the page; the border line read as a silly hard frame (Sofia).
+                "fixed top-0 right-0 z-50 flex h-full flex-col gap-0 overflow-y-auto p-7 duration-200 data-open:animate-in data-closed:animate-out data-open:slide-in-from-right data-closed:slide-out-to-right", className), style: {
                     width,
                     background: "var(--card)",
-                    borderColor: "var(--border-default)",
                     boxShadow: "var(--shadow-lg)",
                 }, onInteractOutside: (e) => {
                     // Don't close the drawer when interacting with a portalled popup that
