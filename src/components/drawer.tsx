@@ -129,7 +129,7 @@ function DrawerBody({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="drawer-body"
-      className={cn("flex-1 py-5", className)}
+      className={cn("flex-1 py-6", className)}
       {...props}
     />
   )
@@ -144,7 +144,7 @@ function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
       // aligned. (EntityDrawer uses a p-0 content + its own px-7 footer, so it
       // passes `edgeToEdge={false}` style overrides via className as needed.)
       className={cn(
-        "mt-auto -mx-7 flex flex-row justify-end gap-2 border-t px-7 pt-4",
+        "mt-auto -mx-7 flex flex-row justify-end gap-2 border-t px-7 pt-5",
         className
       )}
       style={{ borderColor: "var(--border-default)" }}

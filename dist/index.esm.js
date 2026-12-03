@@ -12919,7 +12919,7 @@ function DrawerHeader({ className, ...props }) {
 }
 /** Scrollable body between the header and the footer. */
 function DrawerBody({ className, ...props }) {
-    return (jsx("div", { "data-slot": "drawer-body", className: cn("flex-1 py-5", className), ...props }));
+    return (jsx("div", { "data-slot": "drawer-body", className: cn("flex-1 py-6", className), ...props }));
 }
 function DrawerFooter({ className, ...props }) {
     return (jsx("div", { "data-slot": "drawer-footer", 
@@ -12927,7 +12927,7 @@ function DrawerFooter({ className, ...props }) {
         // p-7 side padding with -mx-7, then restore px-7 so the buttons stay
         // aligned. (EntityDrawer uses a p-0 content + its own px-7 footer, so it
         // passes `edgeToEdge={false}` style overrides via className as needed.)
-        className: cn("mt-auto -mx-7 flex flex-row justify-end gap-2 border-t px-7 pt-4", className), style: { borderColor: "var(--border-default)" }, ...props }));
+        className: cn("mt-auto -mx-7 flex flex-row justify-end gap-2 border-t px-7 pt-5", className), style: { borderColor: "var(--border-default)" }, ...props }));
 }
 function DrawerTitle({ className, ...props }) {
     return (jsx(DialogTitle$1, { "data-slot": "drawer-title", className: cn("text-lg font-semibold", className), style: { color: "var(--ink-primary)" }, ...props }));
