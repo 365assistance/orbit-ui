@@ -9,7 +9,7 @@
 // ---------------------------------------------------------------------------
 import * as React from "react"
 import { createPortal } from "react-dom"
-import { ChevronDown, X, Check } from "lucide-react"
+import { ChevronDown, X, Check, Lock } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
@@ -31,6 +31,13 @@ export interface MultiSelectProps {
   disabled?: boolean
   /** Show a "N selected" count badge inside the trigger (left of the chevron). Hidden at 0. */
   showCount?: boolean
+  /**
+   * Values rendered as LOCKED chips: shown with a lock icon, no remove (×), and
+   * not offered in the dropdown. Use for a baseline/default selection that the
+   * user cannot remove (e.g. a default role). Locked values are not included in
+   * onChange payloads — keep them out of `value`.
+   */
+  lockedValues?: string[]
   "aria-label"?: string
   className?: string
 }
@@ -43,6 +50,7 @@ export function MultiSelect({
   searchPlaceholder = "Search…",
   disabled = false,
   showCount = false,
+  lockedValues,
   className,
   ...rest
 }: MultiSelectProps) {
@@ -53,10 +61,15 @@ export function MultiSelect({
   const menuRef = React.useRef<HTMLDivElement>(null)
   const [rect, setRect] = React.useState<{ left: number; top: number; width: number; maxHeight: number; placement: 'down' | 'up' } | null>(null)
 
+  const lockedSet = React.useMemo(() => new Set(lockedValues ?? []), [lockedValues])
   const byValue = React.useMemo(() => new Map(options.map((o) => [o.value, o])), [options])
-  const selectedOptions = value.map((v) => byValue.get(v)).filter(Boolean) as MultiSelectOption[]
+  const lockedOptions = (lockedValues ?? []).map((v) => byValue.get(v)).filter(Boolean) as MultiSelectOption[]
+  const selectedOptions = value
+    .filter((v) => !lockedSet.has(v))
+    .map((v) => byValue.get(v))
+    .filter(Boolean) as MultiSelectOption[]
   const available = options.filter(
-    (o) => !value.includes(o.value) && o.label.toLowerCase().includes(query.trim().toLowerCase())
+    (o) => !value.includes(o.value) && !lockedSet.has(o.value) && o.label.toLowerCase().includes(query.trim().toLowerCase())
   )
 
   const place = React.useCallback(() => {
@@ -155,6 +168,16 @@ export function MultiSelect({
           disabled && "pointer-events-none cursor-not-allowed bg-muted opacity-100"
         )}
       >
+        {lockedOptions.map((o) => (
+          <span
+            key={o.value}
+            className="inline-flex items-center gap-1 rounded-md border border-border bg-muted px-1.5 py-0.5 text-xs font-medium text-foreground"
+            title="This selection is locked and cannot be removed"
+          >
+            <Lock className="size-3 text-muted-foreground" aria-hidden />
+            {o.label}
+          </span>
+        ))}
         {selectedOptions.map((o) => (
           <span
             key={o.value}

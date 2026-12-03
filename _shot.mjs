@@ -11,5 +11,9 @@ const kebabs = await page.$$('[aria-haspopup="menu"]');
 await kebabs[0].click(); await page.waitForTimeout(300);
 await page.getByRole('menuitem', { name: /Manage|Edit/i }).first().click();
 await page.waitForTimeout(600);
-await page.screenshot({ path: '/tmp/drawer-clean.png' });
+// zoom into the roles area
+const el = await page.$('[aria-label="Realm-level roles"]');
+const box = el ? await el.boundingBox() : null;
+if (box) await page.screenshot({ path: '/tmp/roletag.png', clip: { x: box.x-20, y: box.y-70, width: box.width+40, height: box.height+90 } });
+else await page.screenshot({ path: '/tmp/roletag.png' });
 await browser.close();

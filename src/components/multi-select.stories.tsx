@@ -57,6 +57,28 @@ export const WithCount: Story = {
   },
 }
 
+export const WithLockedValue: Story = {
+  render: () => {
+    // The baseline tenant is locked: it renders as a lock chip, has no remove
+    // affordance, and isn't offered in the dropdown. onChange never includes it.
+    const [value, setValue] = React.useState<string[]>(['orbit'])
+    return (
+      <div style={{ width: 380 }}>
+        <MultiSelect
+          value={value}
+          onChange={setValue}
+          options={tenants}
+          lockedValues={['365']}
+          showCount
+          placeholder="Add tenants"
+          searchPlaceholder="Search tenants…"
+          aria-label="Tenant access"
+        />
+      </div>
+    )
+  },
+}
+
 export const Empty: Story = {
   render: () => {
     const [value, setValue] = React.useState<string[]>([])

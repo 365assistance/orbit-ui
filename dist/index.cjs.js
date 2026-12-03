@@ -12441,6 +12441,19 @@ const LoaderCircle = createLucideIcon("LoaderCircle", [
  */
 
 
+const Lock = createLucideIcon("Lock", [
+  ["rect", { width: "18", height: "11", x: "3", y: "11", rx: "2", ry: "2", key: "1w4ew1" }],
+  ["path", { d: "M7 11V7a5 5 0 0 1 10 0v4", key: "fwvmzm" }]
+]);
+
+/**
+ * @license lucide-react v0.469.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
 const LogOut = createLucideIcon("LogOut", [
   ["path", { d: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4", key: "1uf3rs" }],
   ["polyline", { points: "16 17 21 12 16 7", key: "1gabdz" }],
@@ -13457,16 +13470,21 @@ function PortalSelect({ value, options, onChange, minWidth = 200, disabled = fal
                         }) })] }), document.body)] }));
 }
 
-function MultiSelect({ value, options, onChange, placeholder = "Select…", searchPlaceholder = "Search…", disabled = false, showCount = false, className, ...rest }) {
+function MultiSelect({ value, options, onChange, placeholder = "Select…", searchPlaceholder = "Search…", disabled = false, showCount = false, lockedValues, className, ...rest }) {
     const [open, setOpen] = React__namespace.useState(false);
     const [query, setQuery] = React__namespace.useState("");
     const fieldRef = React__namespace.useRef(null);
     const inputRef = React__namespace.useRef(null);
     const menuRef = React__namespace.useRef(null);
     const [rect, setRect] = React__namespace.useState(null);
+    const lockedSet = React__namespace.useMemo(() => new Set(lockedValues ?? []), [lockedValues]);
     const byValue = React__namespace.useMemo(() => new Map(options.map((o) => [o.value, o])), [options]);
-    const selectedOptions = value.map((v) => byValue.get(v)).filter(Boolean);
-    const available = options.filter((o) => !value.includes(o.value) && o.label.toLowerCase().includes(query.trim().toLowerCase()));
+    const lockedOptions = (lockedValues ?? []).map((v) => byValue.get(v)).filter(Boolean);
+    const selectedOptions = value
+        .filter((v) => !lockedSet.has(v))
+        .map((v) => byValue.get(v))
+        .filter(Boolean);
+    const available = options.filter((o) => !value.includes(o.value) && !lockedSet.has(o.value) && o.label.toLowerCase().includes(query.trim().toLowerCase()));
     const place = React__namespace.useCallback(() => {
         const el = fieldRef.current;
         if (!el)
@@ -13552,7 +13570,7 @@ function MultiSelect({ value, options, onChange, placeholder = "Select…", sear
                         return;
                     setOpen(true);
                     inputRef.current?.focus();
-                }, className: cn("flex min-h-9 w-full flex-wrap items-center gap-1.5 rounded-lg border border-input bg-card px-2 py-1.5 text-sm transition-colors", "focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50", disabled && "pointer-events-none cursor-not-allowed bg-muted opacity-100"), children: [selectedOptions.map((o) => (jsxRuntime.jsxs("span", { className: "inline-flex items-center gap-1 rounded-md border border-border bg-muted px-1.5 py-0.5 text-xs font-medium text-foreground", children: [o.label, jsxRuntime.jsx("button", { type: "button", onClick: (e) => {
+                }, className: cn("flex min-h-9 w-full flex-wrap items-center gap-1.5 rounded-lg border border-input bg-card px-2 py-1.5 text-sm transition-colors", "focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50", disabled && "pointer-events-none cursor-not-allowed bg-muted opacity-100"), children: [lockedOptions.map((o) => (jsxRuntime.jsxs("span", { className: "inline-flex items-center gap-1 rounded-md border border-border bg-muted px-1.5 py-0.5 text-xs font-medium text-foreground", title: "This selection is locked and cannot be removed", children: [jsxRuntime.jsx(Lock, { className: "size-3 text-muted-foreground", "aria-hidden": true }), o.label] }, o.value))), selectedOptions.map((o) => (jsxRuntime.jsxs("span", { className: "inline-flex items-center gap-1 rounded-md border border-border bg-muted px-1.5 py-0.5 text-xs font-medium text-foreground", children: [o.label, jsxRuntime.jsx("button", { type: "button", onClick: (e) => {
                                     e.stopPropagation();
                                     remove(o.value);
                                 }, "aria-label": `Remove ${o.label}`, className: "grid size-3.5 place-items-center rounded-sm text-muted-foreground hover:text-foreground", children: jsxRuntime.jsx(X, { className: "size-3", "aria-hidden": true }) })] }, o.value))), jsxRuntime.jsx("input", { ref: inputRef, type: "text", value: query, disabled: disabled, onChange: (e) => {
