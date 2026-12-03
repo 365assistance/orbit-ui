@@ -12994,7 +12994,7 @@ function Label({ className, ...props }) {
 }
 
 function FormField({ label, htmlFor, required, help, hint, error, children, className, }) {
-    return (jsxs("div", { "data-slot": "form-field", className: cn("flex flex-col gap-1.5", className), children: [jsxs("div", { className: "flex items-center gap-1.5", children: [jsxs(Label, { htmlFor: htmlFor, children: [label, required && (jsx("span", { "aria-hidden": true, style: { color: "var(--destructive)" }, children: "*" }))] }), help && (jsx(FieldHelp, { label: typeof label === "string" ? `Help: ${label}` : "Help", children: help }))] }), children, error ? (jsx("p", { "data-slot": "form-field-error", className: "text-sm", style: { color: "var(--destructive)" }, children: error })) : hint ? (jsx("p", { "data-slot": "form-field-hint", className: "text-sm", style: { color: "var(--ink-muted)" }, children: hint })) : null] }));
+    return (jsxs("div", { "data-slot": "form-field", className: cn("flex flex-col gap-1.5", className), children: [jsxs("div", { className: "flex items-center gap-1.5", children: [jsxs(Label, { htmlFor: htmlFor, children: [label, required && (jsx("span", { "aria-hidden": true, style: { color: "var(--destructive)" }, children: "*" }))] }), help && (jsx(FieldHelp, { label: typeof label === "string" ? `Help: ${label}` : "Help", children: help }))] }), children, error ? (jsx("p", { "data-slot": "form-field-error", className: "text-sm", style: { color: "var(--destructive)" }, children: error })) : hint ? (jsx("p", { "data-slot": "form-field-hint", className: "text-xs", style: { color: "var(--ink-muted)" }, children: hint })) : null] }));
 }
 /**
  * FormFieldRow — a responsive two-column grid for pairing fields side by side

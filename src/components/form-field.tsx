@@ -71,7 +71,7 @@ export function FormField({
           {error}
         </p>
       ) : hint ? (
-        <p data-slot="form-field-hint" className="text-sm" style={{ color: "var(--ink-muted)" }}>
+        <p data-slot="form-field-hint" className="text-xs" style={{ color: "var(--ink-muted)" }}>
           {hint}
         </p>
       ) : null}
