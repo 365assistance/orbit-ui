@@ -7,9 +7,12 @@ import { cn } from "@/lib/utils"
 // reliably regardless of the JIT scanner. Only the first/last header cell round
 // their outer side; middle cells stay square so the band is ONE continuous bar
 // (not a pill per column). Injected once.
+// Square top (Sofia 2026-12-03): the header band no longer rounds its TOP
+// corners. Only the bottom outer corners round, so the band sits flush/square
+// at the top of the table and keeps a subtle rounded base above the rows.
 const TABLE_BAND_CSS = `
-[data-slot="table"] [data-slot="table-head"]:first-child{border-top-left-radius:10px;border-bottom-left-radius:10px}
-[data-slot="table"] [data-slot="table-head"]:last-child{border-top-right-radius:10px;border-bottom-right-radius:10px}
+[data-slot="table"] [data-slot="table-head"]:first-child{border-bottom-left-radius:10px}
+[data-slot="table"] [data-slot="table-head"]:last-child{border-bottom-right-radius:10px}
 `
 
 function Table({ className, style, ...props }: React.ComponentProps<"table">) {
