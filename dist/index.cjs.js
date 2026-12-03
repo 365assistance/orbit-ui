@@ -13080,6 +13080,9 @@ function FormSection({ title, summary, collapsible = true, bordered = true, open
                     textAlign: "left",
                 }, children: header })) : (jsxRuntime.jsx("div", { style: { background: "var(--card, #fff)", padding: "14px 16px" }, children: header })), open && (jsxRuntime.jsxs("div", { style: { borderTop: "1px solid var(--surface-alt, #eef1f5)", padding: 16 }, children: [children, footer && (jsxRuntime.jsx("div", { style: { marginTop: 16, display: "flex", justifyContent: "flex-end", gap: 8 }, children: footer }))] }))] }));
 }
+function FormSectionGroup({ children, gap = "lg", className }) {
+    return (jsxRuntime.jsx("div", { "data-slot": "form-section-group", style: { display: "flex", flexDirection: "column", gap: gap === "lg" ? 32 : 24 }, className: className, children: children }));
+}
 
 function SetupWizard({ open, onOpenChange, title, subtitle, steps, activeStep, onStepChange, onNext, onFinish, canAdvance = true, allowStepJump = true, finishLabel = "Finish", loading = false, supportSlot, children, className, }) {
     const isLast = activeStep === steps.length - 1;
@@ -14239,6 +14242,7 @@ exports.FilterSelect = FilterSelect;
 exports.FormField = FormField;
 exports.FormFieldRow = FormFieldRow;
 exports.FormSection = FormSection;
+exports.FormSectionGroup = FormSectionGroup;
 exports.HeroStatCard = HeroStatCard;
 exports.HeroStatHeadline = HeroStatHeadline;
 exports.Input = Input;

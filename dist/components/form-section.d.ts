@@ -39,3 +39,20 @@ export interface FormSectionProps {
     headerAccessory?: React.ReactNode;
 }
 export declare function FormSection({ title, summary, collapsible, bordered, open: openProp, onToggle, children, footer, headerAccessory, }: FormSectionProps): React.JSX.Element;
+/**
+ * FormSectionGroup — the standard vertical rhythm between sibling FormSections
+ * in a DETAIL / EDIT view (drawer or panel). Standardised 2026-12-03 so detail
+ * views stop setting their own ad-hoc `gap-*` and drift apart.
+ *
+ * Wrap the sibling `FormSection`s (borderless) of a detail/edit view in this,
+ * instead of a hand-rolled `flex flex-col gap-N`, to get the canonical 32px gap
+ * between groups. `gap` can be overridden in rare cases but default is the
+ * standard.
+ */
+export interface FormSectionGroupProps {
+    children: React.ReactNode;
+    /** Gap between sibling sections. Default "lg" (32px) is the detail-view standard. */
+    gap?: "md" | "lg";
+    className?: string;
+}
+export declare function FormSectionGroup({ children, gap, className }: FormSectionGroupProps): React.JSX.Element;
