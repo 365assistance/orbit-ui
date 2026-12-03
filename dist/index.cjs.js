@@ -12929,7 +12929,12 @@ function DrawerBody({ className, ...props }) {
     return (jsxRuntime.jsx("div", { "data-slot": "drawer-body", className: cn("flex-1 py-5", className), ...props }));
 }
 function DrawerFooter({ className, ...props }) {
-    return (jsxRuntime.jsx("div", { "data-slot": "drawer-footer", className: cn("mt-auto flex flex-row justify-end gap-2 border-t pt-4", className), style: { borderColor: "var(--border-default)" }, ...props }));
+    return (jsxRuntime.jsx("div", { "data-slot": "drawer-footer", 
+        // The divider spans the FULL drawer width: cancel the DrawerContent's
+        // p-7 side padding with -mx-7, then restore px-7 so the buttons stay
+        // aligned. (EntityDrawer uses a p-0 content + its own px-7 footer, so it
+        // passes `edgeToEdge={false}` style overrides via className as needed.)
+        className: cn("mt-auto -mx-7 flex flex-row justify-end gap-2 border-t px-7 pt-4", className), style: { borderColor: "var(--border-default)" }, ...props }));
 }
 function DrawerTitle({ className, ...props }) {
     return (jsxRuntime.jsx(DialogTitle$1, { "data-slot": "drawer-title", className: cn("text-lg font-semibold", className), style: { color: "var(--ink-primary)" }, ...props }));
@@ -12952,7 +12957,7 @@ function EntityDrawer({ open, onOpenChange, title, description, media, children,
                                 e.preventDefault();
                                 if (!loading && !submitDisabled)
                                     onSubmit();
-                            }, className: "flex flex-col gap-7", children: [children, jsxRuntime.jsx("button", { type: "submit", className: "sr-only", "aria-hidden": true, tabIndex: -1 })] }) }), jsxRuntime.jsxs(DrawerFooter, { className: "px-7 pb-7", children: [jsxRuntime.jsx(Button, { variant: "outline", onClick: () => onOpenChange(false), disabled: loading, children: cancelLabel }), jsxRuntime.jsx(Button, { onClick: onSubmit, disabled: loading || submitDisabled, className: "min-w-[120px]", children: loading ? "Saving…" : submitLabel })] })] }) }) }));
+                            }, className: "flex flex-col gap-7", children: [children, jsxRuntime.jsx("button", { type: "submit", className: "sr-only", "aria-hidden": true, tabIndex: -1 })] }) }), jsxRuntime.jsxs(DrawerFooter, { className: "mx-0 px-7 pb-7", children: [jsxRuntime.jsx(Button, { variant: "outline", onClick: () => onOpenChange(false), disabled: loading, children: cancelLabel }), jsxRuntime.jsx(Button, { onClick: onSubmit, disabled: loading || submitDisabled, className: "min-w-[120px]", children: loading ? "Saving…" : submitLabel })] })] }) }) }));
 }
 function EntityDrawerSection({ label, children, className }) {
     return (jsxRuntime.jsxs("section", { "data-slot": "entity-drawer-section", className: cn("flex flex-col gap-4", className), children: [label && (jsxRuntime.jsx("h3", { className: "text-xs font-semibold uppercase tracking-wide", style: { color: "var(--ink-muted)" }, children: label })), children] }));

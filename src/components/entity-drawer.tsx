@@ -102,7 +102,7 @@ export function EntityDrawer({
             </form>
           </DrawerBody>
 
-          <DrawerFooter className="px-7 pb-7">
+          <DrawerFooter className="mx-0 px-7 pb-7">
             <Button variant="outline" onClick={() => onOpenChange(false)} disabled={loading}>
               {cancelLabel}
             </Button>
