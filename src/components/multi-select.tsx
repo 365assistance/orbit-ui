@@ -189,7 +189,13 @@ export function MultiSelect({
               remove(value[value.length - 1])
             }
           }}
-          placeholder={selectedOptions.length === 0 ? placeholder : searchPlaceholder}
+          placeholder={
+            selectedOptions.length > 0
+              ? "" // once there are chips, drop the placeholder so it doesn't linger next to them
+              : open
+                ? searchPlaceholder
+                : placeholder
+          }
           className="min-w-[80px] flex-1 border-0 bg-transparent p-0.5 text-sm outline-none placeholder:text-muted-foreground"
         />
         {showCount && value.length > 0 && (
