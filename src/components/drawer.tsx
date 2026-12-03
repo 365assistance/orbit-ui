@@ -139,15 +139,19 @@ function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="drawer-footer"
-      // The divider spans the FULL drawer width: cancel the DrawerContent's
-      // p-7 side padding with -mx-7, then restore px-7 so the buttons stay
-      // aligned. (EntityDrawer uses a p-0 content + its own px-7 footer, so it
-      // passes `edgeToEdge={false}` style overrides via className as needed.)
+      // Grey footer bar flush to the bottom edge, matching the Modal's grey
+      // footer (Sofia 2026-12-03): --surface-alt fill + top rule. The bar spans
+      // the FULL drawer width: cancel the DrawerContent's p-7 side padding with
+      // -mx-7 and the bottom padding with -mb-7, then restore px-7/pb-7 so the
+      // buttons stay aligned while the grey reaches the edges.
       className={cn(
-        "mt-auto -mx-7 flex flex-row justify-end gap-2 border-t px-7 pt-5",
+        "mt-auto -mx-7 -mb-7 flex flex-row justify-end gap-2 border-t px-7 pt-5 pb-7",
         className
       )}
-      style={{ borderColor: "var(--border-default)" }}
+      style={{
+        background: "var(--surface-alt, var(--muted))",
+        borderColor: "var(--border-default)",
+      }}
       {...props}
     />
   )

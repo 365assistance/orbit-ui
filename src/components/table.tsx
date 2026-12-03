@@ -78,15 +78,16 @@ function TableHead({ className, style, ...props }: React.ComponentProps<"th">) {
         "h-10 px-4 text-left align-middle text-xs font-semibold uppercase tracking-wide text-gray-600 [&:has([role=checkbox])]:pr-0",
         className
       )}
-      // Softer grey header band (Sofia 2026-11-26): use the light --surface
-      // token (#f8f9fb) instead of the heavier gray-100. 8px white gap below so
-      // the bar floats above the rows, and backgroundClip:padding-box so the
-      // grey fill respects the OUTER corner radius (set on first/last th by
+      // Grey header band (Sofia 2026-12-03): use the darker --surface-alt token
+      // (#F0F2F8, the same grey as the modal/drawer grey footer bar) so the
+      // header reads clearly against the white rows. 8px white gap below so the
+      // bar floats above the rows, and backgroundClip:padding-box so the grey
+      // fill respects the OUTER corner radius (set on first/last th by
       // TableHeader) under the bottom border. No per-th borderRadius here — that
       // made every column a separate pill (Sofia 2026-10-07); the bar must be
       // continuous.
       style={{
-        background: "var(--surface, #f8f9fb)",
+        background: "var(--surface-alt, #F0F2F8)",
         borderBottom: "8px solid #fff",
         backgroundClip: "padding-box",
         ...style,

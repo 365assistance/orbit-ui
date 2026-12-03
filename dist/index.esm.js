@@ -12923,11 +12923,15 @@ function DrawerBody({ className, ...props }) {
 }
 function DrawerFooter({ className, ...props }) {
     return (jsx("div", { "data-slot": "drawer-footer", 
-        // The divider spans the FULL drawer width: cancel the DrawerContent's
-        // p-7 side padding with -mx-7, then restore px-7 so the buttons stay
-        // aligned. (EntityDrawer uses a p-0 content + its own px-7 footer, so it
-        // passes `edgeToEdge={false}` style overrides via className as needed.)
-        className: cn("mt-auto -mx-7 flex flex-row justify-end gap-2 border-t px-7 pt-5", className), style: { borderColor: "var(--border-default)" }, ...props }));
+        // Grey footer bar flush to the bottom edge, matching the Modal's grey
+        // footer (Sofia 2026-12-03): --surface-alt fill + top rule. The bar spans
+        // the FULL drawer width: cancel the DrawerContent's p-7 side padding with
+        // -mx-7 and the bottom padding with -mb-7, then restore px-7/pb-7 so the
+        // buttons stay aligned while the grey reaches the edges.
+        className: cn("mt-auto -mx-7 -mb-7 flex flex-row justify-end gap-2 border-t px-7 pt-5 pb-7", className), style: {
+            background: "var(--surface-alt, var(--muted))",
+            borderColor: "var(--border-default)",
+        }, ...props }));
 }
 function DrawerTitle({ className, ...props }) {
     return (jsx(DialogTitle$1, { "data-slot": "drawer-title", className: cn("text-lg font-semibold", className), style: { color: "var(--ink-primary)" }, ...props }));
@@ -13681,15 +13685,16 @@ function TableRow({ className, ...props }) {
 }
 function TableHead({ className, style, ...props }) {
     return (jsx("th", { "data-slot": "table-head", className: cn("h-10 px-4 text-left align-middle text-xs font-semibold uppercase tracking-wide text-gray-600 [&:has([role=checkbox])]:pr-0", className), 
-        // Softer grey header band (Sofia 2026-11-26): use the light --surface
-        // token (#f8f9fb) instead of the heavier gray-100. 8px white gap below so
-        // the bar floats above the rows, and backgroundClip:padding-box so the
-        // grey fill respects the OUTER corner radius (set on first/last th by
+        // Grey header band (Sofia 2026-12-03): use the darker --surface-alt token
+        // (#F0F2F8, the same grey as the modal/drawer grey footer bar) so the
+        // header reads clearly against the white rows. 8px white gap below so the
+        // bar floats above the rows, and backgroundClip:padding-box so the grey
+        // fill respects the OUTER corner radius (set on first/last th by
         // TableHeader) under the bottom border. No per-th borderRadius here — that
         // made every column a separate pill (Sofia 2026-10-07); the bar must be
         // continuous.
         style: {
-            background: "var(--surface, #f8f9fb)",
+            background: "var(--surface-alt, #F0F2F8)",
             borderBottom: "8px solid #fff",
             backgroundClip: "padding-box",
             ...style,
