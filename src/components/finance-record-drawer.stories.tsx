@@ -15,7 +15,7 @@ import { ArrowLeft, ArrowRight, Receipt } from 'lucide-react'
 // invoice detail drawer (Sofia). Built on the internal Drawer primitive.
 
 const meta = {
-  title: 'Patterns/RecordDetailDrawer',
+  title: 'Patterns/FinanceRecordDrawer',
   component: Drawer,
   tags: ['autodocs'],
   parameters: {
