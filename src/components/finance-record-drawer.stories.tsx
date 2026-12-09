@@ -87,23 +87,29 @@ export const InvoiceDetail: Story = {
 
               <DrawerBody className="px-8 pt-6">
                 {tab === 'details' && (
-                  <div className="flex flex-col gap-6">
-                    <div className="flex items-start justify-between gap-6">
-                      <div className="grid max-w-[60%] grid-cols-4 gap-x-6 gap-y-1">
-                        <div><Label>Date</Label><p className="m-0 mt-1 text-sm font-medium text-foreground">15/10/2026</p></div>
-                        <div><Label>Source</Label><p className="m-0 mt-1 text-sm font-medium text-foreground">Billing advices</p></div>
-                        <div><Label>Invoice type</Label><p className="m-0 mt-1 text-sm font-medium text-foreground">Accounts Receivable</p></div>
-                        <div><Label>Due</Label><p className="m-0 mt-1 text-sm font-medium text-foreground">14/11/2026</p></div>
+                  <div className="flex flex-col gap-0">
+                    {/* Section 1: meta row (no wrap) + invoice status on the right */}
+                    <div className="flex items-start justify-between gap-8 pb-6">
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap gap-x-8 gap-y-1">
+                          <div className="whitespace-nowrap"><Label>Date</Label><p className="m-0 mt-1 text-sm font-medium text-foreground">15/10/2026</p></div>
+                          <div className="whitespace-nowrap"><Label>Source</Label><p className="m-0 mt-1 text-sm font-medium text-foreground">Billing advices</p></div>
+                          <div className="whitespace-nowrap"><Label>Invoice type</Label><p className="m-0 mt-1 text-sm font-medium text-foreground">Accounts Receivable</p></div>
+                          <div className="whitespace-nowrap"><Label>Due</Label><p className="m-0 mt-1 text-sm font-medium text-foreground">14/11/2026</p></div>
+                        </div>
+                        <div className="mt-3 flex flex-wrap items-center gap-4">
+                          <button type="button" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">Go to billing advices <ArrowRight className="size-3.5" aria-hidden /></button>
+                          <button type="button" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">Go to credit notes <ArrowRight className="size-3.5" aria-hidden /></button>
+                        </div>
                       </div>
-                      <button type="button" className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline">Go to credit notes</button>
+                      <div className="shrink-0 text-right">
+                        <h3 className="m-0 mb-2 text-sm font-medium text-foreground">Invoice status</h3>
+                        <StatusChip variant="live">Authorised</StatusChip>
+                      </div>
                     </div>
 
-                    <div>
-                      <SectionLabel>Invoice status</SectionLabel>
-                      <StatusChip variant="live">Authorised</StatusChip>
-                    </div>
-
-                    <div>
+                    {/* Section 2: Xero status */}
+                    <div className="py-6">
                       <SectionLabel>Xero status</SectionLabel>
                       <div className="flex flex-col gap-3">
                         <div className="flex items-center justify-between gap-4"><span className="text-sm text-muted-foreground">Status</span><span className="text-sm font-semibold text-emerald-600">Synced</span></div>
@@ -112,7 +118,8 @@ export const InvoiceDetail: Story = {
                       </div>
                     </div>
 
-                    <div>
+                    {/* Section 3: Financial summary, one line per field, total bottom-right */}
+                    <div className="py-6">
                       <SectionLabel>Financial summary</SectionLabel>
                       <div className="flex flex-col gap-2">
                         <SummaryRow label="Subtotal" value="$4,215.06" />
