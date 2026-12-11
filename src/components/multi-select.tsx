@@ -208,6 +208,8 @@ export function MultiSelect({
           }}
           onFocus={() => setOpen(true)}
           onKeyDown={(e) => {
+            // Tab / Shift+Tab moves on to another field: close the list with it.
+            if (e.key === "Tab" && open) setOpen(false)
             if (e.key === "Backspace" && query === "" && value.length > 0) {
               remove(value[value.length - 1])
             }

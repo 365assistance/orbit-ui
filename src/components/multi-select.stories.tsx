@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import * as React from 'react'
+import { expect, userEvent, within } from 'storybook/test'
 import { MultiSelect } from './multi-select'
 
 const meta = {
@@ -87,5 +88,27 @@ export const Empty: Story = {
         <MultiSelect value={value} onChange={setValue} options={tenants} placeholder="Add tenants" />
       </div>
     )
+  },
+}
+
+/** Tab out of an open list: it closes and focus moves on to the next field. */
+export const ClosesOnTab: Story = {
+  render: () => {
+    const [value, setValue] = React.useState<string[]>([])
+    return (
+      <div style={{ width: 380, display: 'grid', gap: 12 }}>
+        <MultiSelect value={value} onChange={setValue} options={tenants} placeholder="Add tenants" aria-label="Tenant access" />
+        <input aria-label="Next field" />
+      </div>
+    )
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const page = within(canvasElement.ownerDocument.body)
+    await userEvent.click(canvas.getByRole('button', { name: 'Tenant access' }))
+    await expect(page.getByRole('listbox')).toBeVisible()
+    await userEvent.tab()
+    await expect(page.queryByRole('listbox')).toBeNull()
+    await expect(canvas.getByLabelText('Next field')).toHaveFocus()
   },
 }
