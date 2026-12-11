@@ -12314,6 +12314,21 @@ const createLucideIcon = (iconName, iconNode) => {
  */
 
 
+const Calendar = createLucideIcon("Calendar", [
+  ["path", { d: "M8 2v4", key: "1cmpym" }],
+  ["path", { d: "M16 2v4", key: "4m81vk" }],
+  ["rect", { width: "18", height: "18", x: "3", y: "4", rx: "2", key: "1hopcy" }],
+  ["path", { d: "M3 10h18", key: "8toen8" }]
+]);
+
+/**
+ * @license lucide-react v0.469.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
 const Check = createLucideIcon("Check", [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]);
 
 /**
@@ -12326,6 +12341,18 @@ const Check = createLucideIcon("Check", [["path", { d: "M20 6 9 17l-5-5", key: "
 
 const ChevronDown = createLucideIcon("ChevronDown", [
   ["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]
+]);
+
+/**
+ * @license lucide-react v0.469.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
+const ChevronLeft = createLucideIcon("ChevronLeft", [
+  ["path", { d: "m15 18-6-6 6-6", key: "1wnfg3" }]
 ]);
 
 /**
@@ -12577,6 +12604,104 @@ function AccordionContent({ className, children, ...props }) {
 }
 function CollapsibleSection({ title, defaultOpen = false, children, className, info, showInfo = true, }) {
     return (jsxRuntime.jsx(Root2$5, { type: "single", collapsible: true, defaultValue: defaultOpen ? "section" : undefined, "data-slot": "collapsible-section", className: cn("rounded-lg border border-border bg-card text-card-foreground", className), children: jsxRuntime.jsxs(Item$1, { value: "section", className: "border-none", children: [jsxRuntime.jsx(Header, { className: "flex", children: jsxRuntime.jsxs(Trigger2, { "data-slot": "collapsible-section-trigger", className: cn("group flex flex-1 items-center justify-between gap-2 px-4 py-3 text-left text-sm font-medium text-foreground outline-none transition-all", "hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring", "data-[state=open]:border-b data-[state=open]:border-border rounded-lg data-[state=open]:rounded-b-none"), children: [jsxRuntime.jsxs("span", { className: "flex min-w-0 items-center gap-1.5", children: [title, showInfo && (jsxRuntime.jsx(Info, { className: "size-3.5 shrink-0 text-muted-foreground", "aria-label": info || undefined, children: info ? jsxRuntime.jsx("title", { children: info }) : null }))] }), jsxRuntime.jsx(ChevronDown, { className: "size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-data-[state=open]:rotate-180", "aria-hidden": true })] }) }), jsxRuntime.jsx(Content2$4, { "data-slot": "collapsible-section-content", className: cn("overflow-hidden text-sm text-muted-foreground", "data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up"), children: jsxRuntime.jsx("div", { className: "px-4 py-3", children: children }) })] }) }));
+}
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const WEEKDAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
+const pad2 = (n) => String(n).padStart(2, "0");
+function parseValue(value, granularity) {
+    if (!value)
+        return null;
+    const parts = value.split("-").map((p) => parseInt(p, 10));
+    if (parts.some((n) => Number.isNaN(n)))
+        return null;
+    const [y, m, d] = parts;
+    if (granularity === "month")
+        return { y, m: (m ?? 1) - 1, d: 1 };
+    return { y, m: (m ?? 1) - 1, d: d ?? 1 };
+}
+function formatDisplay(value, granularity) {
+    const p = parseValue(value, granularity);
+    if (!p)
+        return null;
+    if (granularity === "month")
+        return `${MONTHS[p.m]} ${p.y}`;
+    return `${pad2(p.d)} ${MONTHS_SHORT[p.m]} ${p.y}`;
+}
+function DatePicker({ value, onChange, granularity = "day", placeholder = granularity === "month" ? "Select month" : "Select date", disabled = false, id, className, align = "start", ...rest }) {
+    const [open, setOpen] = React__namespace.useState(false);
+    const selected = parseValue(value, granularity);
+    const today = new Date();
+    const [viewYear, setViewYear] = React__namespace.useState(selected?.y ?? today.getFullYear());
+    const [viewMonth, setViewMonth] = React__namespace.useState(selected?.m ?? today.getMonth());
+    // Mode within the day calendar: 'days' shows the grid, 'months' picks a month.
+    const [mode, setMode] = React__namespace.useState(granularity === "month" ? "months" : "days");
+    // Re-sync the view to the selected value whenever the popover opens.
+    React__namespace.useEffect(() => {
+        if (!open)
+            return;
+        setViewYear(selected?.y ?? today.getFullYear());
+        setViewMonth(selected?.m ?? today.getMonth());
+        setMode(granularity === "month" ? "months" : "days");
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [open]);
+    const display = formatDisplay(value, granularity);
+    const commitDay = (day) => {
+        onChange?.(`${viewYear}-${pad2(viewMonth + 1)}-${pad2(day)}`);
+        setOpen(false);
+    };
+    const commitMonth = (month) => {
+        if (granularity === "month") {
+            onChange?.(`${viewYear}-${pad2(month + 1)}`);
+            setOpen(false);
+        }
+        else {
+            setViewMonth(month);
+            setMode("days");
+        }
+    };
+    // Day grid cells (Mon-first, 6 rows x 7).
+    const firstDow = (new Date(viewYear, viewMonth, 1).getDay() + 6) % 7;
+    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+    const cells = [];
+    for (let i = 0; i < 42; i++) {
+        const dayNum = i - firstDow + 1;
+        cells.push(dayNum >= 1 && dayNum <= daysInMonth ? dayNum : null);
+    }
+    const headerLabel = mode === "months" ? String(viewYear) : `${MONTHS[viewMonth]} ${viewYear}`;
+    const goPrev = () => {
+        if (mode === "months")
+            setViewYear((y) => y - 1);
+        else {
+            const m = viewMonth - 1;
+            if (m < 0) {
+                setViewMonth(11);
+                setViewYear((y) => y - 1);
+            }
+            else
+                setViewMonth(m);
+        }
+    };
+    const goNext = () => {
+        if (mode === "months")
+            setViewYear((y) => y + 1);
+        else {
+            const m = viewMonth + 1;
+            if (m > 11) {
+                setViewMonth(0);
+                setViewYear((y) => y + 1);
+            }
+            else
+                setViewMonth(m);
+        }
+    };
+    const isSelectedDay = (day) => !!selected && selected.y === viewYear && selected.m === viewMonth && selected.d === day && granularity === "day";
+    const isToday = (day) => today.getFullYear() === viewYear && today.getMonth() === viewMonth && today.getDate() === day;
+    const isSelectedMonth = (month) => !!selected && selected.y === viewYear && selected.m === month;
+    return (jsxRuntime.jsxs(Root2$2, { open: open, onOpenChange: setOpen, children: [jsxRuntime.jsxs(Trigger$2, { id: id, type: "button", disabled: disabled, "aria-label": rest["aria-label"], "data-slot": "date-picker-trigger", className: cn("inline-flex h-10 w-full items-center gap-2 rounded-md border border-border bg-background px-3 text-sm text-foreground transition-colors", "hover:bg-muted/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring", "disabled:cursor-not-allowed disabled:opacity-50", className), children: [jsxRuntime.jsx(Calendar, { className: "size-4 shrink-0 text-muted-foreground", "aria-hidden": true }), jsxRuntime.jsx("span", { className: cn("truncate", !display && "text-muted-foreground"), children: display ?? placeholder })] }), jsxRuntime.jsx(Portal$1, { children: jsxRuntime.jsxs(Content2$1, { align: align, sideOffset: 6, "data-slot": "date-picker-content", className: "z-50 w-auto rounded-xl border border-border bg-card p-3 text-foreground shadow-lg outline-none", children: [jsxRuntime.jsxs("div", { className: "mb-2 flex items-center justify-between gap-2", children: [jsxRuntime.jsx("button", { type: "button", onClick: goPrev, "aria-label": "Previous", className: "grid size-7 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground", children: jsxRuntime.jsx(ChevronLeft, { className: "size-4", "aria-hidden": true }) }), jsxRuntime.jsx("button", { type: "button", onClick: () => granularity === "day" && setMode((m) => (m === "days" ? "months" : "days")), className: "rounded-md px-2 py-1 text-sm font-semibold hover:bg-muted", children: headerLabel }), jsxRuntime.jsx("button", { type: "button", onClick: goNext, "aria-label": "Next", className: "grid size-7 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground", children: jsxRuntime.jsx(ChevronRight, { className: "size-4", "aria-hidden": true }) })] }), mode === "days" ? (jsxRuntime.jsxs("div", { className: "w-[16rem]", children: [jsxRuntime.jsx("div", { className: "mb-1 grid grid-cols-7 gap-1", children: WEEKDAYS.map((w) => (jsxRuntime.jsx("div", { className: "grid h-8 place-items-center text-[11px] font-medium text-muted-foreground", children: w }, w))) }), jsxRuntime.jsx("div", { className: "grid grid-cols-7 gap-1", children: cells.map((day, i) => day === null ? (jsxRuntime.jsx("div", { className: "size-8" }, i)) : (jsxRuntime.jsx("button", { type: "button", onClick: () => commitDay(day), className: cn("grid size-8 place-items-center rounded-md text-sm transition-colors", isSelectedDay(day)
+                                            ? "bg-primary text-primary-foreground font-semibold"
+                                            : "hover:bg-muted text-foreground", !isSelectedDay(day) && isToday(day) && "ring-1 ring-inset ring-primary/40 font-semibold"), children: day }, i))) })] })) : (jsxRuntime.jsx("div", { className: "grid w-[16rem] grid-cols-3 gap-2", children: MONTHS_SHORT.map((label, month) => (jsxRuntime.jsx("button", { type: "button", onClick: () => commitMonth(month), className: cn("rounded-md px-2 py-2 text-sm transition-colors", isSelectedMonth(month) ? "bg-primary text-primary-foreground font-semibold" : "hover:bg-muted text-foreground"), children: label }, label))) }))] }) })] }));
 }
 
 const falsyToString = (value)=>typeof value === "boolean" ? `${value}` : value === 0 ? "0" : value;
@@ -14217,6 +14342,7 @@ exports.CardTitle = CardTitle;
 exports.Checkbox = Checkbox;
 exports.CollapsibleSection = CollapsibleSection;
 exports.ConfirmDestroyDialog = ConfirmDestroyDialog;
+exports.DatePicker = DatePicker;
 exports.Dialog = Dialog;
 exports.DialogClose = DialogClose;
 exports.DialogContent = DialogContent;

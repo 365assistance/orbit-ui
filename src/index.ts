@@ -8,6 +8,7 @@ export { cn } from "./lib/utils";
 // Components
 
 export * from "./components/accordion";
+export * from "./components/date-picker";
 export * from "./components/alert";
 export * from "./components/avatar";
 export * from "./components/badge";
