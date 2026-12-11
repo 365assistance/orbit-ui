@@ -107,6 +107,11 @@ export function PortalSelect({ value, options, onChange, minWidth = 200, disable
         aria-expanded={open}
         disabled={disabled}
         onClick={() => setOpen((o) => !o)}
+        // Focus stays on this button while the list is open, so Tab / Shift+Tab
+        // moving on to another field must close the list too.
+        onKeyDown={(e) => {
+          if (e.key === 'Tab' && open) setOpen(false);
+        }}
         style={{
           minWidth: fullWidth ? undefined : minWidth,
           width: fullWidth ? '100%' : undefined,

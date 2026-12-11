@@ -13404,7 +13404,13 @@ function PortalSelect({ value, options, onChange, minWidth = 200, disabled = fal
         return () => el.removeEventListener('wheel', onWheel);
     }, [open, rect]);
     const current = options.find((o) => o.value === value);
-    return (jsxs("div", { style: { position: 'relative' }, children: [jsxs("button", { ref: btnRef, type: "button", "aria-label": rest['aria-label'], "aria-haspopup": "listbox", "aria-expanded": open, disabled: disabled, onClick: () => setOpen((o) => !o), style: {
+    return (jsxs("div", { style: { position: 'relative' }, children: [jsxs("button", { ref: btnRef, type: "button", "aria-label": rest['aria-label'], "aria-haspopup": "listbox", "aria-expanded": open, disabled: disabled, onClick: () => setOpen((o) => !o), 
+                // Focus stays on this button while the list is open, so Tab / Shift+Tab
+                // moving on to another field must close the list too.
+                onKeyDown: (e) => {
+                    if (e.key === 'Tab' && open)
+                        setOpen(false);
+                }, style: {
                     minWidth: fullWidth ? undefined : minWidth,
                     width: fullWidth ? '100%' : undefined,
                     opacity: disabled ? 0.6 : 1,
@@ -13574,6 +13580,9 @@ function MultiSelect({ value, options, onChange, placeholder = "Select…", sear
                             if (!open)
                                 setOpen(true);
                         }, onFocus: () => setOpen(true), onKeyDown: (e) => {
+                            // Tab / Shift+Tab moves on to another field: close the list with it.
+                            if (e.key === "Tab" && open)
+                                setOpen(false);
                             if (e.key === "Backspace" && query === "" && value.length > 0) {
                                 remove(value[value.length - 1]);
                             }
