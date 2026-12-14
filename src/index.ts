@@ -8,6 +8,7 @@ export { cn } from "./lib/utils";
 // Components
 
 export * from "./components/accordion";
+export * from "./components/date-picker";
 export * from "./components/alert";
 export * from "./components/avatar";
 export * from "./components/badge";
@@ -26,6 +27,7 @@ export * from "./components/field-help";
 export * from "./components/form-field";
 export * from "./components/form-section";
 export * from "./components/setup-wizard";
+export * from "./components/setup-checklist";
 export * from "./components/filter-bar";
 export * from "./components/filter-select";
 export * from "./components/input";
@@ -42,6 +44,9 @@ export * from "./components/stat-card";
 export * from "./components/status-chip";
 export * from "./components/portal-select";
 export * from "./components/multi-select";
+export * from "./components/single-select";
+export * from "./components/builder-stepper";
+export * from "./components/benefit-limit-field";
 export * from "./components/search-input";
 
 export * from "./components/separator";
