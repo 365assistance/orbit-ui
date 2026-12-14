@@ -13235,6 +13235,24 @@ function SetupWizard({ open, onOpenChange, title, subtitle, steps, activeStep, o
                                             }) })] }), jsxRuntime.jsxs("div", { className: "mt-6", children: [jsxRuntime.jsxs("div", { className: "mb-3", children: [jsxRuntime.jsxs("div", { className: "mb-1 flex items-center justify-between text-xs", style: { color: "var(--ink-muted)" }, children: [jsxRuntime.jsxs("span", { children: [completed, "/", steps.length, " completed"] }), jsxRuntime.jsxs("span", { children: [progressPct, "%"] })] }), jsxRuntime.jsx("div", { className: "h-1.5 w-full overflow-hidden rounded-full", style: { background: "var(--surface-alt)" }, children: jsxRuntime.jsx("div", { className: "h-full rounded-full transition-all", style: { width: `${progressPct}%`, background: "var(--primary)" } }) })] }), supportSlot] })] }), jsxRuntime.jsxs("div", { className: "flex min-w-0 flex-1 flex-col", children: [jsxRuntime.jsxs("div", { className: "flex-1 overflow-y-auto p-7", children: [jsxRuntime.jsx("h2", { className: "mb-1 text-lg font-semibold", style: { color: "var(--ink-primary)" }, children: steps[activeStep]?.label }), steps[activeStep]?.description && (jsxRuntime.jsx("p", { className: "mb-5 text-sm", style: { color: "var(--ink-muted)" }, children: steps[activeStep].description })), jsxRuntime.jsx("div", { className: steps[activeStep]?.description ? "" : "mt-4", children: children(activeStep) })] }), jsxRuntime.jsxs("div", { className: "flex items-center justify-between gap-2 border-t p-5", style: { borderColor: "var(--border-default)" }, children: [jsxRuntime.jsx(Button, { variant: "outline", onClick: () => onStepChange(Math.max(0, activeStep - 1)), disabled: activeStep === 0 || loading, className: activeStep === 0 ? "invisible" : "", children: "Back" }), jsxRuntime.jsx(Button, { onClick: isLast ? onFinish : onNext, disabled: !canAdvance || loading, className: "min-w-[120px]", children: loading ? "Saving…" : isLast ? finishLabel : "Next" })] })] }), jsxRuntime.jsxs(DialogClose$1, { className: "absolute right-4 top-4 rounded-sm opacity-70 outline-none transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none", style: { color: "var(--ink-muted)" }, disabled: loading, children: [jsxRuntime.jsx(X, { className: "size-4" }), jsxRuntime.jsx("span", { className: "sr-only", children: "Close" })] })] })] }) }));
 }
 
+const STATUS = {
+    done: { label: 'Done', fg: 'var(--orbit-success, #16a34a)', bg: 'var(--orbit-success-bg, #dcfce7)' },
+    current: { label: 'In progress', fg: 'var(--orbit-warning, #d97706)', bg: 'var(--orbit-warning-bg, #fef3c7)' },
+    todo: { label: 'To do', fg: 'var(--ink-faint, #8b8798)', bg: 'var(--muted, #f1f0f4)' },
+};
+function SetupChecklist({ title = 'Set up', subtitle, steps, onAction, className }) {
+    const done = steps.filter((s) => s.status === 'done').length;
+    const pct = steps.length ? Math.round((done / steps.length) * 100) : 0;
+    const chip = (s) => {
+        const c = STATUS[s];
+        return (jsxRuntime.jsxs("span", { className: "inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium", style: { backgroundColor: c.bg, color: c.fg }, children: [jsxRuntime.jsx("span", { className: "size-1.5 rounded-full", style: { backgroundColor: c.fg }, "aria-hidden": true }), c.label] }));
+    };
+    const circleStyle = (s) => s === 'todo'
+        ? { backgroundColor: 'var(--muted, #f1f0f4)', color: 'var(--ink-faint, #8b8798)' }
+        : { backgroundColor: STATUS[s].fg, color: '#fff' };
+    return (jsxRuntime.jsxs("div", { className: 'overflow-hidden rounded-2xl border border-border bg-card ' + (className ?? ''), children: [jsxRuntime.jsxs("div", { className: "border-b border-border p-6", children: [jsxRuntime.jsxs("div", { className: "flex items-center justify-between gap-4", children: [jsxRuntime.jsxs("div", { className: "min-w-0", children: [jsxRuntime.jsx("h2", { className: "m-0 text-lg font-semibold text-foreground", children: title }), subtitle ? jsxRuntime.jsx("p", { className: "m-0 mt-1 text-[13px] text-muted-foreground", children: subtitle }) : null] }), jsxRuntime.jsxs("span", { className: "shrink-0 text-[13px] font-medium text-muted-foreground", children: [done, " of ", steps.length, " complete"] })] }), jsxRuntime.jsx("div", { className: "mt-4 h-2 w-full overflow-hidden rounded-full bg-muted", role: "progressbar", "aria-valuenow": pct, "aria-valuemin": 0, "aria-valuemax": 100, children: jsxRuntime.jsx("div", { className: "h-full rounded-full transition-all", style: { width: pct + '%', backgroundColor: 'var(--orbit-success, #16a34a)' } }) })] }), jsxRuntime.jsx("ul", { className: "m-0 list-none p-0", children: steps.map((s, i) => (jsxRuntime.jsxs("li", { className: "flex items-center gap-4 border-b border-border p-6 last:border-b-0", children: [jsxRuntime.jsx("div", { className: "flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold", style: circleStyle(s.status), children: s.status === 'done' ? jsxRuntime.jsx(Check, { className: "size-4", "aria-hidden": true }) : i + 1 }), jsxRuntime.jsxs("div", { className: "min-w-0 flex-1", children: [jsxRuntime.jsxs("div", { className: "flex items-center gap-2", children: [jsxRuntime.jsx("span", { className: "text-sm font-medium text-foreground", children: s.title }), chip(s.status)] }), jsxRuntime.jsx("p", { className: "m-0 mt-0.5 text-[13px] text-muted-foreground", children: s.description })] }), jsxRuntime.jsx(Button, { variant: s.status === 'current' ? 'default' : 'outline', className: "shrink-0", onClick: () => onAction(s.key), children: s.actionLabel })] }, s.key))) })] }));
+}
+
 function FilterBar({ search, actions, className }) {
     return (jsxRuntime.jsx("div", { "data-slot": "filter-bar", className: cn("rounded-xl border p-4", "border-[var(--border-default,var(--border))] bg-[var(--card)]", className), children: jsxRuntime.jsxs("div", { className: "flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between", children: [search != null && (jsxRuntime.jsx("div", { className: "flex flex-1 items-center gap-2", children: search })), actions != null && (jsxRuntime.jsx("div", { className: "flex flex-wrap items-center gap-2", children: actions }))] }) }));
 }
@@ -13252,7 +13270,7 @@ function Input({ className, type, ...props }) {
         // bg-card (solid, not transparent) so an editable input always reads as
         // a fillable field even on a tinted/muted panel (inline edit forms).
         // Disabled keeps a clearly muted fill so locked fields still look locked.
-        "h-8 w-full min-w-0 rounded-lg border border-input bg-card px-2.5 py-1 text-base transition-colors outline-none file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40", className), ...props }));
+        "h-9 w-full min-w-0 rounded-lg border border-input bg-card px-2.5 py-1 text-base transition-colors outline-none file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40", className), ...props }));
 }
 
 /**
@@ -13737,6 +13755,102 @@ function MultiSelect({ value, options, onChange, placeholder = "Select…", sear
                     overscrollBehavior: "contain",
                     zIndex: 1001,
                 }, className: "overflow-y-auto rounded-lg border border-border bg-popover p-1 shadow-[0_18px_50px_rgba(16,24,40,0.14)]", children: available.length === 0 ? (jsxRuntime.jsx("p", { className: "px-2 py-3 text-center text-xs text-muted-foreground", children: query ? "No matches." : "Nothing to add." })) : (available.map((o) => (jsxRuntime.jsxs("button", { type: "button", role: "option", "aria-selected": false, onClick: () => add(o.value), className: "flex w-full items-start gap-2.5 rounded-md px-2.5 py-2 text-left text-sm text-foreground outline-none hover:bg-muted focus-visible:bg-muted", children: [jsxRuntime.jsx(Check, { className: "mt-0.5 size-4 shrink-0 opacity-0", "aria-hidden": true }), jsxRuntime.jsxs("span", { className: "min-w-0", children: [jsxRuntime.jsx("span", { className: "block truncate font-medium", children: o.label }), o.description && jsxRuntime.jsx("span", { className: "block truncate text-xs text-muted-foreground", children: o.description })] })] }, o.value)))) }), document.body)] }));
+}
+
+function SingleSelect({ value, options, onChange, placeholder = "Select…", searchPlaceholder = "Search…", disabled = false, fullWidth = false, minWidth, className, ...rest }) {
+    const [open, setOpen] = React__namespace.useState(false);
+    const [query, setQuery] = React__namespace.useState("");
+    const fieldRef = React__namespace.useRef(null);
+    const inputRef = React__namespace.useRef(null);
+    const menuRef = React__namespace.useRef(null);
+    const [rect, setRect] = React__namespace.useState(null);
+    const byValue = React__namespace.useMemo(() => new Map(options.map((o) => [o.value, o])), [options]);
+    const selected = byValue.get(value) ?? null;
+    const filtered = options.filter((o) => o.label.toLowerCase().includes(query.trim().toLowerCase()));
+    const place = React__namespace.useCallback(() => {
+        const el = fieldRef.current;
+        if (!el)
+            return;
+        const r = el.getBoundingClientRect();
+        const GAP = 4, MARGIN = 8;
+        const spaceBelow = window.innerHeight - r.bottom - GAP - MARGIN;
+        const spaceAbove = r.top - GAP - MARGIN;
+        const flipUp = spaceBelow < 180 && spaceAbove > spaceBelow;
+        const maxHeight = Math.max(120, Math.min(300, flipUp ? spaceAbove : spaceBelow));
+        setRect({ left: r.left, width: r.width, maxHeight, placement: flipUp ? 'up' : 'down', top: flipUp ? r.top - GAP : r.bottom + GAP });
+    }, []);
+    React__namespace.useLayoutEffect(() => { if (open)
+        place(); }, [open, place]);
+    React__namespace.useEffect(() => { if (open)
+        inputRef.current?.focus(); }, [open]);
+    React__namespace.useEffect(() => {
+        if (!open)
+            return;
+        const onDoc = (e) => {
+            const t = e.target;
+            if (fieldRef.current?.contains(t) || menuRef.current?.contains(t))
+                return;
+            setOpen(false);
+        };
+        const onReflow = (e) => {
+            if (e && e.target instanceof Node && menuRef.current?.contains(e.target))
+                return;
+            place();
+        };
+        document.addEventListener("mousedown", onDoc);
+        window.addEventListener("resize", onReflow);
+        window.addEventListener("scroll", onReflow, true);
+        return () => {
+            document.removeEventListener("mousedown", onDoc);
+            window.removeEventListener("resize", onReflow);
+            window.removeEventListener("scroll", onReflow, true);
+        };
+    }, [open, place]);
+    React__namespace.useEffect(() => {
+        if (!open)
+            return;
+        const el = menuRef.current;
+        if (!el)
+            return;
+        const onWheel = (e) => {
+            if (el.scrollHeight <= el.clientHeight)
+                return;
+            el.scrollTop += e.deltaY;
+            e.preventDefault();
+            e.stopPropagation();
+        };
+        el.addEventListener("wheel", onWheel, { passive: false });
+        return () => el.removeEventListener("wheel", onWheel);
+    }, [open, rect]);
+    const pick = (v) => { onChange(v); setQuery(""); setOpen(false); };
+    return (jsxRuntime.jsxs("div", { className: cn("relative", fullWidth && "w-full", className), style: minWidth ? { minWidth } : undefined, children: [jsxRuntime.jsxs("div", { ref: fieldRef, role: "button", tabIndex: disabled ? -1 : 0, "aria-label": rest["aria-label"], "aria-expanded": open, onClick: () => { if (disabled)
+                    return; setOpen((o) => !o); }, onKeyDown: (e) => { if (disabled)
+                    return; if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setOpen((o) => !o);
+                } }, className: cn("flex min-h-9 w-full items-center gap-2 rounded-lg border border-input bg-card px-3 py-1.5 text-sm transition-colors", "focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 focus:border-ring focus:outline-none", disabled && "pointer-events-none cursor-not-allowed bg-muted opacity-100"), children: [jsxRuntime.jsx("span", { className: cn("min-w-0 flex-1 truncate text-left", selected ? "text-foreground" : "text-muted-foreground"), children: selected ? selected.label : placeholder }), jsxRuntime.jsx(ChevronDown, { className: cn("size-4 shrink-0 text-muted-foreground transition-transform", open && "rotate-180"), "aria-hidden": true })] }), open && rect != null && ReactDOM.createPortal(jsxRuntime.jsxs("div", { ref: menuRef, role: "listbox", style: { position: "fixed", left: rect.left, top: rect.top, transform: rect.placement === "up" ? "translateY(-100%)" : undefined, width: rect.width, maxHeight: rect.maxHeight, pointerEvents: "auto", overscrollBehavior: "contain", zIndex: 1001 }, className: "flex flex-col overflow-hidden rounded-lg border border-border bg-popover shadow-[0_18px_50px_rgba(16,24,40,0.14)]", children: [jsxRuntime.jsx("div", { className: "border-b border-border p-1.5", children: jsxRuntime.jsx("input", { ref: inputRef, type: "text", value: query, onChange: (e) => setQuery(e.target.value), placeholder: searchPlaceholder, className: "w-full rounded-md border border-input bg-card px-2 py-1.5 text-sm outline-none placeholder:text-muted-foreground focus:border-ring" }) }), jsxRuntime.jsx("div", { className: "overflow-y-auto p-1", children: filtered.length === 0 ? (jsxRuntime.jsx("p", { className: "px-2 py-3 text-center text-xs text-muted-foreground", children: "No matches." })) : (filtered.map((o) => (jsxRuntime.jsxs("button", { type: "button", role: "option", "aria-selected": o.value === value, onClick: () => pick(o.value), className: "flex w-full items-start gap-2.5 rounded-md px-2.5 py-2 text-left text-sm text-foreground outline-none hover:bg-muted focus-visible:bg-muted", children: [jsxRuntime.jsx(Check, { className: cn("mt-0.5 size-4 shrink-0", o.value === value ? "opacity-100 text-primary" : "opacity-0"), "aria-hidden": true }), jsxRuntime.jsxs("span", { className: "min-w-0", children: [jsxRuntime.jsx("span", { className: "block truncate font-medium", children: o.label }), o.description && jsxRuntime.jsx("span", { className: "block truncate text-xs text-muted-foreground", children: o.description })] })] }, o.value)))) })] }), document.body)] }));
+}
+
+function BuilderStepper({ steps, current, onStep, className }) {
+    return (jsxRuntime.jsx("nav", { className: cn("flex items-center justify-center gap-1 px-6 py-3", className), "aria-label": "Steps", children: steps.map((s, i) => {
+            const done = i < current;
+            const active = i === current;
+            return (jsxRuntime.jsxs(React__namespace.Fragment, { children: [jsxRuntime.jsxs("button", { type: "button", onClick: () => i <= current && onStep(i), disabled: i > current, "aria-current": active ? "step" : undefined, className: cn("flex items-center gap-2 rounded-full px-3 py-1.5 text-sm transition-colors", active ? "bg-primary/10 font-medium text-primary" : done ? "text-foreground hover:bg-muted" : "text-muted-foreground"), children: [jsxRuntime.jsx("span", { className: cn("flex size-6 items-center justify-center rounded-full text-xs font-semibold", active ? "bg-primary text-primary-foreground" : done ? "bg-primary/15 text-primary" : "border border-border text-muted-foreground"), children: done ? jsxRuntime.jsx(Check, { className: "size-3.5", "aria-hidden": true }) : i + 1 }), jsxRuntime.jsx("span", { className: "hidden sm:inline", children: s.label })] }), i < steps.length - 1 && jsxRuntime.jsx("span", { className: cn("h-px w-6", done ? "bg-primary/40" : "bg-border"), "aria-hidden": true })] }, s.key));
+        }) }));
+}
+
+const UNIT_OPTIONS = [
+    { value: "dollars", label: "Dollars ($)" },
+    { value: "km", label: "Kilometres (km)" },
+    { value: "days", label: "Days" },
+    { value: "callouts", label: "Callouts" },
+    { value: "unlimited", label: "Unlimited" },
+];
+function BenefitLimitField({ value, onChange }) {
+    const set = (patch) => onChange({ ...value, ...patch });
+    const num = (s) => (s === "" ? null : Number(s));
+    const canSplit = value.unit === "km";
+    return (jsxRuntime.jsxs("div", { className: "space-y-2", children: [jsxRuntime.jsxs("div", { className: "flex gap-2", children: [jsxRuntime.jsx("div", { className: "w-44 shrink-0", children: jsxRuntime.jsx(SingleSelect, { fullWidth: true, value: value.unit, options: UNIT_OPTIONS, onChange: (u) => set({ unit: u, split: u === "km" ? value.split : false }), "aria-label": "Limit unit" }) }), value.unit !== "unlimited" && !(canSplit && value.split) && (jsxRuntime.jsx(Input, { type: "number", min: 0, value: value.value == null ? "" : String(value.value), onChange: (e) => set({ value: num(e.target.value) }), placeholder: "Amount", className: "flex-1" })), value.unit === "unlimited" && jsxRuntime.jsx("div", { className: "flex flex-1 items-center text-sm text-muted-foreground", children: "No limit applied" })] }), canSplit && value.split && (jsxRuntime.jsxs("div", { className: "grid grid-cols-2 gap-2", children: [jsxRuntime.jsxs("div", { children: [jsxRuntime.jsx("label", { className: "mb-1 block text-xs text-muted-foreground", children: "Metro (km)" }), jsxRuntime.jsx(Input, { type: "number", min: 0, value: value.metro == null ? "" : String(value.metro), onChange: (e) => set({ metro: num(e.target.value) }), placeholder: "e.g. 20" })] }), jsxRuntime.jsxs("div", { children: [jsxRuntime.jsx("label", { className: "mb-1 block text-xs text-muted-foreground", children: "Rural (km)" }), jsxRuntime.jsx(Input, { type: "number", min: 0, value: value.rural == null ? "" : String(value.rural), onChange: (e) => set({ rural: num(e.target.value) }), placeholder: "e.g. 50" })] })] })), canSplit && (jsxRuntime.jsx("button", { type: "button", onClick: () => set({ split: !value.split }), className: "text-xs font-medium text-primary hover:underline", children: value.split ? "Use a single distance limit" : "Set different metro and rural limits" }))] }));
 }
 
 /**
@@ -14331,6 +14445,8 @@ exports.AlertTitle = AlertTitle;
 exports.AppShell = AppShell;
 exports.Avatar = Avatar;
 exports.Badge = Badge;
+exports.BenefitLimitField = BenefitLimitField;
+exports.BuilderStepper = BuilderStepper;
 exports.Button = Button;
 exports.Card = Card;
 exports.CardAction = CardAction;
@@ -14398,8 +14514,10 @@ exports.RowPrimary = RowPrimary;
 exports.SearchInput = SearchInput;
 exports.Separator = Separator;
 exports.SettingsMenu = SettingsMenu;
+exports.SetupChecklist = SetupChecklist;
 exports.SetupWizard = SetupWizard;
 exports.Sidebar = Sidebar;
+exports.SingleSelect = SingleSelect;
 exports.Spinner = Spinner;
 exports.StatCard = StatCard;
 exports.StatusChip = StatusChip;
